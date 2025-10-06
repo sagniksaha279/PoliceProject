@@ -1,0 +1,67 @@
+body {
+    font-family: "Poppins", sans-serif;
+    background: #f5f7fa;
+    margin: 0;
+    padding: 1rem;
+}
+
+h1 {
+    text-align: center;
+    color: #0a3d62;
+}
+
+#map {
+    height: 300px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.dashboard {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.card {
+    background: white;
+    padding: 12px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    position: relative;
+    transition: transform 0.2s ease;
+}
+
+.card:hover {
+    transform: scale(1.02);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card img,
+.card video {
+    border-radius: 8px;
+    margin-top: 8px;
+}
+
+.priority-low {
+    border-left: 6px solid #22c55e;
+}
+
+.priority-medium {
+    border-left: 6px solid #facc15;
+}
+
+.priority-high {
+    border-left: 6px solid #ef4444;
+}
+
+button.delete {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+}

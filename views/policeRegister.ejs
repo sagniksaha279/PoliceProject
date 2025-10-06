@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Police Dashboard</title>
+  <script src="/socket.io/socket.io.js"></script>
+  <link rel="stylesheet" href="/css/police.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+
+<body>
+  <h1>🚓 Police Incident Dashboard</h1>
+  <audio id="alertSound" src="/sounds/alert.mp3"></audio>
+
+  <div id="map"></div>
+  <div class="dashboard">
+    <% reports.forEach(r => { %>
+      <div class="card priority-<%= r.priority.toLowerCase() %>" id="report-<%= r._id %>">
+        <div class="card-header">
+          <h3><%= r.clubName %></h3>
+          <button class="delete" data-id="<%= r._id %>">🗑️</button>
+        </div>
+        <p><%= r.description %></p>
+        <p><b>Address:</b> <%= r.address %></p>
+        <% if (r.video) { %><video controls src="<%= r.video %>" width="300"></video><% } %>
+        <% r.photos.forEach(p => { %><img src="<%= p %>" width="100" /><% }) %>
+        <p><b>Priority:</b> <%= r.priority %></p>
+      </div>
+    <% }) %>
+  </div>
+
+  <canvas id="trendChart" width="400" height="150"></canvas>
+
+  <script>
+    const socket = io();
+    const map = L.map('map').setView([20.59, 78.96], 5);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+    socket.on("newReport", report => {
+      const audio = document.getElementById("alertSound");
+      audio.play();
+      alert(`🚨 New ${report.priority} priority report from ${report.clubName}!`);
+      L.marker([report.lat, report.lng]).addTo(map)
+        .bindPopup(`<b>${report.clubName}</b><br>${report.description}`);
+      location.reload();
+    });
+
+    socket.on("deleteReport", id => {
+      document.getElementById(`report-${id}`)?.remove();
+    });
+
+    document.querySelectorAll(".delete").forEach(btn => {
+      btn.addEventListener("click", async e => {
+        const id = e.target.dataset.id;
+        await fetch(`/report/${id}`, { method: "DELETE" });
+      });
+    });
+  </script>
+</body>
+</html>
