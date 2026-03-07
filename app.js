@@ -11,17 +11,17 @@ const server = http.createServer(app);
 const io = new Server(server);
 const port = 3000;
 
-// ✅ MySQL Connection
+//  MySQL Connection
 const db = mysql.createConnection({
   host: "localhost",
   user: "root",
-  password: "1234",
+  password: "***",
   database: "club_reports",
 });
 
 db.connect(err => {
   if (err) throw err;
-  console.log("✅ Connected to MySQL");
+  console.log(" Connected to MySQL");
 });
 
 // Middleware
